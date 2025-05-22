@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: ./compose/development/Dockerfile
+    image: healthsync:dev
+    container_name: HealthSync.Development
+    ports:
+      - "8080:80"  # Map hostmachine port 8080 to container port 80
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+#      - ConnectionStrings__DefaultConnection=Server=db;Database=tempdb;User=sa;Password=Abc@1234567;  # Connection string to SQL Server
+    networks:
+      - app-network
+    restart: on-failure
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-db-1
+    environment:
+       ACCEPT_EULA: "Y"
+       MSSQL_SA_PASSWORD: "Test123Password"
+    ports:
+      - "1433:1433"  # Expose SQL Server port
+    networks:
+      - app-network
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mssql-data:

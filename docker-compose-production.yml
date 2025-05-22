@@ -1,0 +1,8 @@
+﻿services:
+  healthsync.api:
+    image: healthsync.api 
+    container_name: healthsyncserver
+    build:
+      context: .
+      dockerfile: ./HealthSync.Api/Dockerfile
+    

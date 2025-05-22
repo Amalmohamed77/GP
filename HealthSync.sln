@@ -1,0 +1,45 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthSync.Api", "HealthSync.Api\HealthSync.Api.csproj", "{DDDEF5DF-D61E-48B5-8770-32C551F594E9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{C2991999-0E56-48B8-A130-3211C84E9400}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose-production.yml = docker-compose-production.yml
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthSync.InfraStructure", "HealthSync.InfraStructure\HealthSync.InfraStructure.csproj", "{6A7F78D3-4197-4E05-9D20-E95F4E6483F9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthSync.Domain", "HealthSync.Domain\HealthSync.Domain.csproj", "{384D991C-B12B-475C-8044-F8740C0C158F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthSync.Test", "HealthSync.Test\HealthSync.Test.csproj", "{F0BD111D-CEF0-4E76-8FB4-94468E9EBEFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HealthSync.Application", "HealthSync.Application\HealthSync.Application.csproj", "{003D9C80-2B04-4F2B-A95D-D524C931ED86}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DDDEF5DF-D61E-48B5-8770-32C551F594E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DDDEF5DF-D61E-48B5-8770-32C551F594E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DDDEF5DF-D61E-48B5-8770-32C551F594E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DDDEF5DF-D61E-48B5-8770-32C551F594E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6A7F78D3-4197-4E05-9D20-E95F4E6483F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A7F78D3-4197-4E05-9D20-E95F4E6483F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A7F78D3-4197-4E05-9D20-E95F4E6483F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A7F78D3-4197-4E05-9D20-E95F4E6483F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{384D991C-B12B-475C-8044-F8740C0C158F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{384D991C-B12B-475C-8044-F8740C0C158F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{384D991C-B12B-475C-8044-F8740C0C158F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{384D991C-B12B-475C-8044-F8740C0C158F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0BD111D-CEF0-4E76-8FB4-94468E9EBEFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0BD111D-CEF0-4E76-8FB4-94468E9EBEFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0BD111D-CEF0-4E76-8FB4-94468E9EBEFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0BD111D-CEF0-4E76-8FB4-94468E9EBEFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{003D9C80-2B04-4F2B-A95D-D524C931ED86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{003D9C80-2B04-4F2B-A95D-D524C931ED86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{003D9C80-2B04-4F2B-A95D-D524C931ED86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{003D9C80-2B04-4F2B-A95D-D524C931ED86}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

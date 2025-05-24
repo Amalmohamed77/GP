@@ -16,6 +16,8 @@ namespace HealthSync.HealthSync.core.Models.Basic
         public string ContactEmail { get; set; }
         public string ServicesOffered { get; set; }
         public string OperatingHours { get; set; }
+        public bool IsDeleted { get; set; }
+        public int Status { get; set; }
         public virtual IEnumerable<Doctor> Doctors { get; set; }
         public virtual IEnumerable<DoctorClinic> ClinicDoctors { get; set; }
         public virtual Organization Organization { get; set; }

@@ -1,3 +1,5 @@
+using HealthSync.Core.DTOs;
+using HealthSync.Core.DTOs.DashboardDTOS;
 using HealthSync.Core.Interfaces.Services;
 using HealthSync.Core.Models;
 using HealthSync.Core.Models.Auth;
@@ -24,7 +26,8 @@ public interface IUnitOfWork:IDisposable
     IBaseRepository<Doctor> Doctors { get; }
     UserManager<User> UserManager { get; }
     IBaseRepository<Admin> Admins { get; }
-    IBaseRepository<PendingRequestDTO> PendingRequests { get; }
+    IBaseRepository<PendingRequestDto> PendingRequests { get; }
+    IBaseRepository<RequestDetails> RequestDetails { get; }
     RoleManager<IdentityRole> RoleManager { get; }
     // IBaseRepository<UserType> UserTypes { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

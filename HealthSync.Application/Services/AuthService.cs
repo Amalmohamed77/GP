@@ -199,7 +199,7 @@ namespace HealthSync.Services.Implementations.AuthServices
                 user.Id = Guid.NewGuid().ToString();
                 if (pending)
                 {
-                    user.Pending = true;
+                    user.Status = 1;
                 }
         
                 var result = await _unitOfWork.UserManager.CreateAsync(user, model.Password);

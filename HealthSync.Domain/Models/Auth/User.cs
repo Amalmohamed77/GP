@@ -13,8 +13,9 @@ namespace HealthSync.HealthSync.core.Models.Auth
         public DateTime DOB { get; set; }
         public string? UserType { get; set; }
         public string Gender { get; set; }
-        public bool Pending { get; set; }
+        public int Status { get; set; }
         public string Address { get; set; }
+        public bool IsDeleted { get; set; } = false;
         public ICollection<RefreshToken> RefreshTokens { get; set; }
     }
 }

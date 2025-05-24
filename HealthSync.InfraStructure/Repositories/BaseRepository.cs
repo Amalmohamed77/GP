@@ -1,7 +1,13 @@
 using System.Linq.Expressions;
 using EduStream.core.Consts;
+using HealthSync.Core.DTOs;
+using HealthSync.Core.DTOs.ClinicDTOs;
+using HealthSync.Core.DTOs.DashboardDTOS;
+using HealthSync.Core.DTOs.DoctorDTOs;
+using HealthSync.Core.Helpers;
 using HealthSync.Core.Interfaces;
 using HealthSync.Core.Interfaces.Services;
+using HealthSync.HealthSync.core.Models.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -310,14 +316,101 @@ namespace HealthSync.InfraStructure.Repositories
 
         }
 
-        public async Task<PendingRequestDTO> GetRequests()
+        public async Task<PendingRequestDto> GetRequests()
         {
-            var requests = new PendingRequestDTO{
-               NumberOfPending = _context.Doctors.CountAsync(x => x.UserInformation.Pending == true).Result
-                                                 +  _context.Clinics.CountAsync().Result
+            var requests = new PendingRequestDto{
+               Total = _context.Doctors.CountAsync(x => x.UserInformation.Status == (int)RequestsType.Pending).Result
+                                                 +  _context.Clinics.CountAsync(x=>x.Status==(int) RequestsType.Pending).Result
             };
             return  requests;
         }
 
+        public async Task<PendingRequestDto> GetDoctor()
+        {
+            var requests = new PendingRequestDto
+            {
+                Total = _context.Doctors.CountAsync(x => x.UserInformation.Status == (int)RequestsType.Success && !x.UserInformation.IsDeleted).Result
+            };
+            return  requests;
+        }
+        public async Task<PendingRequestDto> GetPatient()
+        {
+            var requests = new PendingRequestDto
+            {
+                Total = _context.Patients.CountAsync(x => x.UserInformation.Status == (int)RequestsType.Success && !x.UserInformation.IsDeleted).Result
+            };
+            return  requests;
+        }
+        public async Task<PendingRequestDto> GetClinics()
+        {
+            var requests = new PendingRequestDto
+            {
+                Total = _context.Clinics.CountAsync(x=>x.Status==(int)RequestsType.Success && !x.IsDeleted).Result
+            };
+            return  requests;
+        }
+        public async Task<RequestDetails> GetDetails()
+        {
+            
+            var requests = new RequestDetails
+            {
+                DoctorDetails =_context.Doctors.Select(doctor=>new DoctorDetailsDto
+                {
+                     Doctor_ID = doctor.Doctor_ID,
+                     Doctor_Name = doctor.UserInformation.UserName??"",
+                     Email = doctor.UserInformation.Email??"",
+                     Address = doctor.UserInformation.Address??"",
+                     PhoneNumber = doctor.UserInformation.PhoneNumber??"",
+                     Gender = doctor.UserInformation.Gender??"",
+                     Specialization = doctor.Specialization,
+                     YearsOfExp = doctor.YearsOfExp
+                }).ToList(),
+                ClinicDetails = _context.Clinics.Select(clinic => new ClinicDetailsDto
+                {
+                    Clinic_ID   = clinic.Clinic_ID,
+                    Name = clinic.Name,
+                    Address = clinic.Address,
+                    ContactEmail = clinic.ContactEmail,
+                    ContactNumber = clinic.ContactNumber,
+                    ServicesOffered = clinic.ServicesOffered,
+                    OperatingHours = clinic.OperatingHours,
+                    Doctors = clinic.Doctors.Select(doctor=>new DoctorDetailsDto
+                    {
+                        Doctor_ID = doctor.Doctor_ID,
+                        Doctor_Name = doctor.UserInformation.UserName??"",
+                        Email = doctor.UserInformation.Email??"",
+                        Address = doctor.UserInformation.Address??"",
+                        PhoneNumber = doctor.UserInformation.PhoneNumber??"",
+                        Gender = doctor.UserInformation.Gender??"",
+                        Specialization = doctor.Specialization,
+                        YearsOfExp = doctor.YearsOfExp
+                    })
+                } ).ToList(),
+                
+            };
+            requests.Total = requests.ClinicDetails.Count() + requests.DoctorDetails.Count();
+            return  requests;
+        }
+
+        public async Task<string> UpdateUser(string doctorId,RequestsType status)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == doctorId && !x.IsDeleted);
+            if (user == null) return $"The user not Found";
+
+            user.Status = (int) status;
+
+            await _context.SaveChangesAsync();
+            return $"The {user.UserName} Is successfully updated";
+        }
+        public async Task<string> UpdateClinic(int doctorId,RequestsType status)
+        {
+            var clinic = await _context.Clinics.FirstOrDefaultAsync(x => x.Clinic_ID == doctorId && !x.IsDeleted);
+            if (clinic == null) return $"The user not Found";
+
+            clinic.Status = (int) status;
+
+            await _context.SaveChangesAsync();
+            return $"The {clinic.Name} Is successfully updated";
+        }
     }
 }

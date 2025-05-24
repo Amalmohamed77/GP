@@ -4,6 +4,9 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using EduStream.core.Consts;
+using HealthSync.Core.DTOs;
+using HealthSync.Core.DTOs.DashboardDTOS;
+using HealthSync.Core.Helpers;
 using HealthSync.Core.Interfaces.Services;
 
 namespace HealthSync.Core.Interfaces
@@ -41,6 +44,13 @@ namespace HealthSync.Core.Interfaces
             Func<IQueryable<T>, IOrderedQueryable<T>> orderBy = null,
             string includeProperties = "", int? skip = null, int? take = null) where TType : class;
 
-        public Task<PendingRequestDTO> GetRequests();
+        public Task<PendingRequestDto> GetRequests();
+
+        public Task<PendingRequestDto> GetDoctor();
+        public Task<PendingRequestDto> GetPatient();
+        public Task<PendingRequestDto> GetClinics();
+        public Task<RequestDetails> GetDetails();
+        public Task<string> UpdateUser(string doctorId,RequestsType status);
+        public Task<string> UpdateClinic(int doctorId,RequestsType status);
     }
 }

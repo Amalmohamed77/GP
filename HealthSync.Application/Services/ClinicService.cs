@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using HealthSync.Core.DTOs.ClinicDTOs;
+using HealthSync.Core.Helpers;
 using HealthSync.Core.Interfaces;
 using HealthSync.Core.Interfaces.Services;
 using HealthSync.HealthSync.core.Models.Basic;
@@ -84,6 +85,7 @@ namespace HealthSync.Application.Services
                     ContactEmail = clinicDto.ContactEmail,
                     ServicesOffered = clinicDto.ServicesOffered,
                     OperatingHours = clinicDto.OperatingHours,
+                    Status = (int)RequestsType.Pending,
                     Organization_ID =1
                 };
                 var createdClinic = await _unitOfWork.Clinics.CreateAsync(clinic);

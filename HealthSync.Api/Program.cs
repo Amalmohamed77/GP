@@ -102,7 +102,13 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger(options => { options.RouteTemplate = "/openapi/{documentName}.json"; });
     app.MapScalarApiReference();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
+
+
+
+
 
 app.UseHttpsRedirection();
 
